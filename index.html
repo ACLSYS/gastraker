@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gas Tracker 🔥 </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🔥 Gas Tracker </h1>
+    <p>Control de tu tanque LP</p>
+    <p>by ACLSYS</p>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>Nueva Recarga</h2>
+
+      <label>Capacidad del tanque (litros)</label>
+      <input type="number" id="capacidad" value="300" />
+
+      <label>Precio por litro ($MXN)</label>
+      <input type="number" id="precio" value="11.61" step="0.01" />
+
+      <label>Aguja ANTES de recargar (%)</label>
+      <input type="number" id="antes" placeholder="Ej: 35" min="0" max="100" />
+
+      <label>Aguja DESPUÉS de recargar (%)</label>
+      <input type="number" id="despues" placeholder="Ej: 70" min="0" max="100" />
+
+      <label>Lo que te cobraron ($MXN) <span class="opcional">(opcional)</span></label>
+      <input type="number" id="cobrado" placeholder="Déjalo vacío si aún no sabes" step="0.01" />
+
+      <button id="btnCalcular">Calcular</button>
+    </section>
+    <!-- SIMULADOR -->
+<section class="card">
+  <h2>🧮 Simulador</h2>
+
+  <label>Aguja actual (%)</label>
+  <input type="number" id="simAntes" placeholder="Ej: 30" min="0" max="100" />
+
+  <label>Litros que vas a pedir</label>
+  <input type="number" id="simLitros" placeholder="Ej: 86" />
+
+  <button id="btnSimular">Simular</button>
+
+  <div id="simResultado" style="display:none;">
+    <div class="fila"><span>Litros actuales en tanque:</span><strong id="sLitrosActuales"></strong></div>
+    <div class="fila"><span>Litros después de llenar:</span><strong id="sLitrosDespues"></strong></div>
+    <div class="fila"><span>Aguja quedará en:</span><strong id="sAgujaFinal"></strong></div>
+    <div class="fila"><span>Costo estimado:</span><strong id="sCosto"></strong></div>
+  </div>
+</section>
+
+    <section class="card" id="resultado" style="display:none;">
+      <h2>Resultado</h2>
+      <div class="fila"><span>Litros llenados:</span><strong id="rLitros"></strong></div>
+      <div class="fila"><span>Lo que debes pagar:</span><strong id="rEsperado"></strong></div>
+      <div class="fila"><span>Lo que te cobraron:</span><strong id="rCobrado"></strong></div>
+      <div class="fila"><span>Diferencia:</span><strong id="rDiferencia"></strong></div>
+      <div id="alerta" class="alerta"></div>
+      <button id="btnGuardar">Guardar en historial</button>
+    </section>
+
+    <section class="card">
+      <h2>Historial</h2>
+      <div id="historial">
+        <p class="vacio">Sin registros aún.</p>
+      </div>
+      <button id="btnLimpiar" class="btn-secundario">Borrar historial</button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+<footer>
+  <p>Gas Tracker v1.0</p>
+  <p>Powered by <a href="https://www.aclsys.net" target="_blank">ACLSYS</a></p>
+</footer>
+</html>
