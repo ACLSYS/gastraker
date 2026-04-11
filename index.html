@@ -1,85 +1,283 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Gas Tracker 🔥 </title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Gas Tracker 🔥</title>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
   <header>
-    <h1>🔥 Gas Tracker </h1>
-    <p>Control de tu tanque LP</p>
-    <p>by ACLSYS</p>
+    <h1>🔥 Gas Tracker</h1>
+    <p class="header-sub">Control de tu tanque LP</p>
+    <p class="header-brand">by <strong>ACLSYS</strong></p>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="recarga">💧 Recarga</button>
+      <button class="tab" data-tab="medidor">📊 Medidor</button>
+      <button class="tab" data-tab="simulador">🧮 Simular</button>
+      <button class="tab" data-tab="historial">📋 Historial</button>
+      <button class="tab" data-tab="estadisticas">📈 Stats</button>
+    </nav>
   </header>
 
   <main>
 
-    <section class="card">
-      <h2>Nueva Recarga</h2>
+    <!-- ══ RECARGA ══════════════════════════════════ -->
+    <section class="tab-panel active" id="tab-recarga">
 
-      <label>Capacidad del tanque (litros)</label>
-      <input type="number" id="capacidad" value="300" />
+      <div class="card">
+        <h2>Nueva Recarga</h2>
 
-      <label>Precio por litro ($MXN)</label>
-      <input type="number" id="precio" value="11.61" step="0.01" />
+        <label>Capacidad del tanque (litros)</label>
+        <input type="number" id="capacidad" value="300" min="10"/>
 
-      <label>Aguja ANTES de recargar (%)</label>
-      <input type="number" id="antes" placeholder="Ej: 35" min="0" max="100" />
+        <label>Precio por litro ($MXN)</label>
+        <input type="number" id="precio" value="11.61" step="0.01" min="0"/>
 
-      <label>Aguja DESPUÉS de recargar (%)</label>
-      <input type="number" id="despues" placeholder="Ej: 70" min="0" max="100" />
+        <div class="field-row">
+          <div>
+            <label>Aguja ANTES (%)</label>
+            <input type="number" id="antes" placeholder="Ej: 35" min="0" max="100"/>
+          </div>
+          <div>
+            <label>Aguja DESPUÉS (%)</label>
+            <input type="number" id="despues" placeholder="Ej: 70" min="0" max="100"/>
+          </div>
+        </div>
 
-      <label>Lo que te cobraron ($MXN) <span class="opcional">(opcional)</span></label>
-      <input type="number" id="cobrado" placeholder="Déjalo vacío si aún no sabes" step="0.01" />
+        <label>Lo que te cobraron ($MXN) <span class="opcional">(opcional)</span></label>
+        <input type="number" id="cobrado" placeholder="Déjalo vacío si aún no sabes" step="0.01"/>
 
-      <button id="btnCalcular">Calcular</button>
-    </section>
-    <!-- SIMULADOR -->
-<section class="card">
-  <h2>🧮 Simulador</h2>
-
-  <label>Aguja actual (%)</label>
-  <input type="number" id="simAntes" placeholder="Ej: 30" min="0" max="100" />
-
-  <label>Litros que vas a pedir</label>
-  <input type="number" id="simLitros" placeholder="Ej: 86" />
-
-  <button id="btnSimular">Simular</button>
-
-  <div id="simResultado" style="display:none;">
-    <div class="fila"><span>Litros actuales en tanque:</span><strong id="sLitrosActuales"></strong></div>
-    <div class="fila"><span>Litros después de llenar:</span><strong id="sLitrosDespues"></strong></div>
-    <div class="fila"><span>Aguja quedará en:</span><strong id="sAgujaFinal"></strong></div>
-    <div class="fila"><span>Costo estimado:</span><strong id="sCosto"></strong></div>
-  </div>
-</section>
-
-    <section class="card" id="resultado" style="display:none;">
-      <h2>Resultado</h2>
-      <div class="fila"><span>Litros llenados:</span><strong id="rLitros"></strong></div>
-      <div class="fila"><span>Lo que debes pagar:</span><strong id="rEsperado"></strong></div>
-      <div class="fila"><span>Lo que te cobraron:</span><strong id="rCobrado"></strong></div>
-      <div class="fila"><span>Diferencia:</span><strong id="rDiferencia"></strong></div>
-      <div id="alerta" class="alerta"></div>
-      <button id="btnGuardar">Guardar en historial</button>
-    </section>
-
-    <section class="card">
-      <h2>Historial</h2>
-      <div id="historial">
-        <p class="vacio">Sin registros aún.</p>
+        <button id="btnCalcular" class="btn-primary">Calcular</button>
       </div>
-      <button id="btnLimpiar" class="btn-secundario">Borrar historial</button>
+
+      <div class="card" id="resultado" style="display:none">
+        <h2>Resultado</h2>
+        <div class="fila"><span>Litros llenados</span><strong id="rLitros"></strong></div>
+        <div class="fila"><span>Lo que debes pagar</span><strong id="rEsperado"></strong></div>
+        <div class="fila"><span>Lo que te cobraron</span><strong id="rCobrado"></strong></div>
+        <div class="fila"><span>Diferencia</span><strong id="rDiferencia"></strong></div>
+        <div id="alerta" class="alerta"></div>
+        <button id="btnGuardar" class="btn-primary">💾 Guardar en historial</button>
+      </div>
+
+    </section>
+
+    <!-- ══ MEDIDOR VISUAL ════════════════════════════ -->
+    <section class="tab-panel" id="tab-medidor">
+
+      <div class="card">
+        <h2>Configuración del tanque</h2>
+        <div class="field-row">
+          <div>
+            <label>Capacidad total (L)</label>
+            <input type="number" id="mCap" value="300" min="10" max="50000" step="10"/>
+          </div>
+          <div>
+            <label>Máximo permitido (%)</label>
+            <input type="number" id="mMaxPct" value="85" min="50" max="100"/>
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label>Nombre del tanque</label>
+            <input type="text" id="mNombre" value="Tanque LP — Cocina"/>
+          </div>
+          <div>
+            <label>Precio por litro ($)</label>
+            <input type="number" id="mPrecio" value="11.61" min="0" step="0.01"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="mTankLabel">Tanque LP — Cocina</h2>
+
+        <div class="slider-row">
+          <span class="slider-label">Aguja actual</span>
+          <input type="range" id="mNeedle" min="0" max="100" value="45" step="5"/>
+          <span class="needle-val" id="mNeedleOut">45%</span>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg id="gauge" viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fondo gris -->
+            <path d="M 25 155 A 135 135 0 0 1 295 155"
+              fill="none" stroke="#e5e5e5" stroke-width="22" stroke-linecap="round"/>
+            <!-- Zona verde (nivel actual) -->
+            <path id="gaugeFill"
+              d="M 25 155 A 135 135 0 0 1 295 155"
+              fill="none" stroke="#1D9E75" stroke-width="22" stroke-linecap="round"
+              stroke-dasharray="0 424"/>
+            <!-- Zona roja (sobre el máximo) -->
+            <path id="gaugeMax"
+              d="M 25 155 A 135 135 0 0 1 295 155"
+              fill="none" stroke="#E24B4A" stroke-width="22" stroke-linecap="round"
+              stroke-dasharray="0 424" opacity="0.4"/>
+            <!-- Aguja -->
+            <line id="needleLine" x1="160" y1="155" x2="160" y2="32"
+              stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="160" cy="155" r="8" fill="#333"/>
+            <!-- Etiquetas -->
+            <text x="14"  y="170" font-size="11" fill="#aaa" font-family="monospace">0%</text>
+            <text x="144" y="20"  font-size="11" fill="#aaa" font-family="monospace">50%</text>
+            <text x="272" y="170" font-size="11" fill="#aaa" font-family="monospace">100%</text>
+            <text id="mMaxLabel" x="244" y="72" font-size="10" fill="#E24B4A"
+              font-family="monospace" font-weight="bold">MAX</text>
+            <!-- Porcentaje central -->
+            <text id="mPctLabel" x="160" y="148" text-anchor="middle"
+              font-size="15" fill="#111" font-family="monospace" font-weight="bold">45%</text>
+          </svg>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">En tanque</div>
+            <div class="metric-val" id="mLitros">135 L</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Para llenar</div>
+            <div class="metric-val" id="mDisp">120 L</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Costo recarga</div>
+            <div class="metric-val" id="mCosto">$1,393</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Estado</div>
+            <div id="mEstado"><span class="badge badge-ok">Normal</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tabla de referencia</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aguja</th>
+                <th>Litros</th>
+                <th>Para llenar</th>
+                <th>Costo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="mTabla"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ SIMULADOR ════════════════════════════════ -->
+    <section class="tab-panel" id="tab-simulador">
+
+      <div class="card">
+        <h2>🧮 Simulador</h2>
+
+        <label>Aguja actual (%)</label>
+        <input type="number" id="simAntes" placeholder="Ej: 30" min="0" max="100"/>
+
+        <label>Litros que vas a pedir</label>
+        <input type="number" id="simLitros" placeholder="Ej: 86"/>
+
+        <button id="btnSimular" class="btn-primary">Simular</button>
+
+        <div id="simResultado" style="display:none">
+          <div class="fila"><span>Litros actuales en tanque</span><strong id="sLitrosActuales"></strong></div>
+          <div class="fila"><span>Litros después de llenar</span><strong id="sLitrosDespues"></strong></div>
+          <div class="fila"><span>Aguja quedará en</span><strong id="sAgujaFinal"></strong></div>
+          <div class="fila"><span>Costo estimado</span><strong id="sCosto"></strong></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ HISTORIAL ═════════════════════════════════ -->
+    <section class="tab-panel" id="tab-historial">
+
+      <div class="card">
+        <h2>Historial de recargas</h2>
+        <div class="btn-row">
+          <button id="btnCSV" class="btn-csv">⬇ Exportar CSV</button>
+        </div>
+        <div id="historial">
+          <p class="vacio">Sin registros aún.</p>
+        </div>
+        <button id="btnLimpiar" class="btn-secundario">🗑 Borrar historial</button>
+      </div>
+
+    </section>
+
+    <!-- ══ ESTADÍSTICAS ══════════════════════════════ -->
+    <section class="tab-panel" id="tab-estadisticas">
+
+      <div class="card">
+        <h2>Registrar consumo</h2>
+        <p class="card-hint">¿Cuánto bajó la aguja y en cuántos días? Calcula tu consumo real.</p>
+        <div class="field-row">
+          <div>
+            <label>Aguja inicio (%)</label>
+            <input type="number" id="stInicio" placeholder="Ej: 70" min="0" max="100"/>
+          </div>
+          <div>
+            <label>Aguja fin (%)</label>
+            <input type="number" id="stFin" placeholder="Ej: 50" min="0" max="100"/>
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label>Días transcurridos</label>
+            <input type="number" id="stDias" placeholder="Ej: 15" min="1"/>
+          </div>
+          <div>
+            <label>Capacidad tanque (L)</label>
+            <input type="number" id="stCap" value="300" min="10"/>
+          </div>
+        </div>
+        <label>Precio por litro ($MXN)</label>
+        <input type="number" id="stPrecio" value="11.61" step="0.01" min="0"/>
+        <button id="btnCalcularStats" class="btn-primary">Calcular consumo</button>
+      </div>
+
+      <div class="card" id="stResultado" style="display:none">
+        <h2>Resultado</h2>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Litros consumidos</div><div class="stat-val" id="stLitrosTotales">—</div></div>
+          <div class="stat-card"><div class="stat-label">Por día</div><div class="stat-val" id="stPorDia">—</div></div>
+          <div class="stat-card"><div class="stat-label">Por semana</div><div class="stat-val" id="stPorSemana">—</div></div>
+          <div class="stat-card"><div class="stat-label">Por mes</div><div class="stat-val" id="stPorMes">—</div></div>
+          <div class="stat-card"><div class="stat-label">Gasto/día</div><div class="stat-val" id="stCostoDia">—</div></div>
+          <div class="stat-card"><div class="stat-label">Gasto/semana</div><div class="stat-val" id="stCostoSemana">—</div></div>
+          <div class="stat-card"><div class="stat-label">Gasto/mes</div><div class="stat-val" id="stCostoMes">—</div></div>
+          <div class="stat-card"><div class="stat-label">Días restantes est.</div><div class="stat-val" id="stDiasRestantes">—</div></div>
+        </div>
+        <div class="fila" style="margin-top:12px"><span>Próxima recarga estimada</span><strong id="stFechaRecarga">—</strong></div>
+        <button id="btnGuardarStat" class="btn-primary" style="margin-top:12px">💾 Guardar consumo</button>
+      </div>
+
+      <div class="card">
+        <h2>Consumos guardados</h2>
+        <div class="btn-row">
+          <button id="btnCSVStats" class="btn-csv">⬇ Exportar CSV</button>
+        </div>
+        <div id="statsHistorial">
+          <p class="vacio">Sin registros de consumo aún.</p>
+        </div>
+        <button id="btnLimpiarStats" class="btn-secundario">🗑 Borrar consumos</button>
+      </div>
+
     </section>
 
   </main>
 
+  <footer>
+    <p>Gas Tracker v2.1 · Powered by <a href="https://www.aclsys.net" target="_blank">ACLSYS</a></p>
+  </footer>
+
   <script src="app.js"></script>
 </body>
-<footer>
-  <p>Gas Tracker v1.0</p>
-  <p>Powered by <a href="https://www.aclsys.net" target="_blank">ACLSYS</a></p>
-</footer>
 </html>
