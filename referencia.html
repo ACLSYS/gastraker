@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ficha Técnica - Tanque LP</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #fff;
+      color: #000;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      border: 3px solid #000;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      margin-top: 4px;
+      opacity: 0.7;
+    }
+
+    .ficha {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dato {
+      border: 1px solid #000;
+      padding: 10px 14px;
+    }
+
+    .dato .etiqueta {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.6;
+    }
+
+    .dato .valor {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .titulo-tabla {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 3px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    thead tr {
+      background: #000;
+      color: #fff;
+    }
+
+    thead th {
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f0f0f0;
+    }
+
+    tbody tr.limite {
+      border-top: 2px dashed #000;
+      border-bottom: 2px dashed #000;
+    }
+
+    tbody tr.limite td {
+      font-weight: 700;
+    }
+
+    tbody td {
+      padding: 6px 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .gauge-wrap svg {
+      max-width: 320px;
+    }
+
+    .notas {
+      border: 1px solid #000;
+      padding: 14px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .notas h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 4px;
+    }
+
+    .notas ul {
+      padding-left: 16px;
+    }
+
+    .notas ul li {
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.5;
+      border-top: 1px solid #000;
+      padding-top: 10px;
+    }
+
+    @media print {
+      body { padding: 10px; }
+      button { display: none; }
+    }
+
+    .btn-imprimir {
+      display: block;
+      margin: 0 auto 20px;
+      padding: 12px 32px;
+      background: #000;
+      color: #fff;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
+
+  <div class="header">
+    <h1>Ficha Técnica — Tanque LP</h1>
+    <p>Tabla de referencia: Porcentaje → Litros</p>
+    <p style="margin-top:6px; font-size:0.75rem;">Powered by <strong>ACLSYS</strong> — aclsys.net</p>
+  </div>
+
+  <div class="ficha">
+    <div class="dato">
+      <div class="etiqueta">Capacidad total</div>
+      <div class="valor">300 L</div>
+    </div>
+    <div class="dato">
+      <div class="etiqueta">Llenado máximo (85%)</div>
+      <div class="valor">255 L</div>
+    </div>
+    <div class="dato">
+      <div class="etiqueta">Fabricante</div>
+      <div class="valor" style="font-size:0.95rem;">Subtermal S.A. de C.V.</div>
+    </div>
+    <div class="dato">
+      <div class="etiqueta">Serie</div>
+      <div class="valor" style="font-size:0.95rem;">AIN16C03097</div>
+    </div>
+    <div class="dato">
+      <div class="etiqueta">Diámetro interior</div>
+      <div class="valor">60.96 cm</div>
+    </div>
+    <div class="dato">
+      <div class="etiqueta">Longitud</div>
+      <div class="valor">110 cm</div>
+    </div>
+  </div>
+
+  <div class="gauge-wrap">
+    <p class="titulo-tabla">Medidor de referencia visual</p>
+    <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 20 160 A 140 140 0 0 1 300 160" fill="none" stroke="#ddd" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 20 160 A 140 140 0 0 1 272 75" fill="none" stroke="#333" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 272 75 A 140 140 0 0 1 300 160" fill="none" stroke="#000" stroke-width="18" stroke-linecap="round" stroke-dasharray="4 3"/>
+      <text x="10"  y="170" font-size="11" font-family="monospace" font-weight="bold">0</text>
+      <text x="28"  y="100" font-size="11" font-family="monospace">15</text>
+      <text x="68"  y="55"  font-size="11" font-family="monospace">30</text>
+      <text x="128" y="30"  font-size="11" font-family="monospace">50</text>
+      <text x="196" y="42"  font-size="11" font-family="monospace">70</text>
+      <text x="248" y="78"  font-size="11" font-family="monospace">85</text>
+      <text x="283" y="155" font-size="11" font-family="monospace">100</text>
+      <text x="5"   y="185" font-size="9" font-family="monospace" fill="#555">0L</text>
+      <text x="22"  y="112" font-size="9" font-family="monospace" fill="#555">45L</text>
+      <text x="62"  y="67"  font-size="9" font-family="monospace" fill="#555">90L</text>
+      <text x="122" y="42"  font-size="9" font-family="monospace" fill="#555">150L</text>
+      <text x="192" y="55"  font-size="9" font-family="monospace" fill="#555">210L</text>
+      <text x="244" y="92"  font-size="9" font-family="monospace" fill="#555">255L</text>
+      <text x="278" y="168" font-size="9" font-family="monospace" fill="#555">300L</text>
+      <text x="240" y="62" font-size="9" font-family="monospace" font-weight="bold">MAX</text>
+      <line x1="268" y1="68" x2="258" y2="76" stroke="#000" stroke-width="1.5"/>
+      <circle cx="160" cy="160" r="6" fill="#000"/>
+    </svg>
+  </div>
+
+  <p class="titulo-tabla">Tabla completa porcentaje → litros</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Aguja (%)</th>
+        <th>Litros en tanque</th>
+        <th>Litros disponibles*</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>5%</td><td>15 L</td><td>240 L</td><td>⚠ Casi vacío</td></tr>
+      <tr><td>10%</td><td>30 L</td><td>225 L</td><td>⚠ Bajo</td></tr>
+      <tr><td>15%</td><td>45 L</td><td>210 L</td><td>⚠ Bajo</td></tr>
+      <tr><td>20%</td><td>60 L</td><td>195 L</td><td>Pedir pronto</td></tr>
+      <tr><td>25%</td><td>75 L</td><td>180 L</td><td>Pedir pronto</td></tr>
+      <tr><td>30%</td><td>90 L</td><td>165 L</td><td>Normal</td></tr>
+      <tr><td>35%</td><td>105 L</td><td>150 L</td><td>Normal</td></tr>
+      <tr><td>40%</td><td>120 L</td><td>135 L</td><td>Normal</td></tr>
+      <tr><td>45%</td><td>135 L</td><td>120 L</td><td>Normal</td></tr>
+      <tr><td>50%</td><td>150 L</td><td>105 L</td><td>Normal</td></tr>
+      <tr><td>55%</td><td>165 L</td><td>90 L</td><td>Bien</td></tr>
+      <tr><td>60%</td><td>180 L</td><td>75 L</td><td>Bien</td></tr>
+      <tr><td>65%</td><td>195 L</td><td>60 L</td><td>Bien</td></tr>
+      <tr><td>70%</td><td>210 L</td><td>45 L</td><td>Bien</td></tr>
+      <tr><td>75%</td><td>225 L</td><td>30 L</td><td>Lleno</td></tr>
+      <tr><td>80%</td><td>240 L</td><td>15 L</td><td>Lleno</td></tr>
+      <tr class="limite"><td>85%</td><td>255 L</td><td>0 L</td><td>⛔ MÁXIMO</td></tr>
+      <tr><td>90%</td><td>270 L</td><td>— L</td><td>⛔ Peligro</td></tr>
+      <tr><td>95%</td><td>285 L</td><td>— L</td><td>⛔ Peligro</td></tr>
+      <tr><td>100%</td><td>300 L</td><td>— L</td><td>⛔ Peligro</td></tr>
+    </tbody>
+  </table>
+
+  <div class="notas">
+    <h3>Notas importantes</h3>
+    <ul>
+      <li>El llenado máximo permitido es <strong>85%</strong> (255 L) por seguridad y expansión térmica.</li>
+      <li>*Litros disponibles = hasta el límite de 255 L (85%).</li>
+      <li>Precio por litro actualizable — consultar a proveedor cada recarga.</li>
+      <li>Gas LP no lleva IVA en venta doméstica (exento).</li>
+      <li>Verificar siempre la lectura de aguja ANTES y DESPUÉS del llenado.</li>
+      <li>Fórmula: Litros = (% aguja ÷ 100) × Capacidad total</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>Tanque LP 300L — Serie AIN16C03097 — Subtermal S.A. de C.V.</p>
+    <p style="margin-top:4px;">Gas Tracker App — Powered by <strong>ACLSYS</strong> — aclsys.net</p>
+  </div>
+
+</body>
+</html>
