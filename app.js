@@ -445,3 +445,152 @@ document.getElementById('btnLimpiarStats').addEventListener('click', () => {
   }
 });
 
+
+// ══════════════════════════════════════════════════════
+// JORNADAS — registro de horas del horno
+// ══════════════════════════════════════════════════════
+
+// Poner fecha de hoy por defecto
+(function() {
+  const hoy = new Date().toISOString().split('T')[0];
+  const fFecha = document.getElementById('jFecha');
+  if (fFecha) fFecha.value = hoy;
+})();
+
+// Calcular duración en tiempo real
+['jInicio','jFin'].forEach(id => {
+  document.getElementById(id).addEventListener('change', calcularDuracionPreview);
+});
+
+function calcularDuracionPreview() {
+  const inicio = document.getElementById('jInicio').value;
+  const fin    = document.getElementById('jFin').value;
+  if (!inicio || !fin) return;
+
+  const minutos = calcularMinutos(inicio, fin);
+  if (minutos <= 0) return;
+
+  const wrap = document.getElementById('jDuracionWrap');
+  wrap.style.display = 'flex';
+  document.getElementById('jDuracion').textContent = formatDuracion(minutos);
+}
+
+function calcularMinutos(inicio, fin) {
+  const [hi, mi] = inicio.split(':').map(Number);
+  const [hf, mf] = fin.split(':').map(Number);
+  return (hf * 60 + mf) - (hi * 60 + mi);
+}
+
+function formatDuracion(minutos) {
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+  if (h === 0) return m + ' min';
+  return h + 'h ' + (m > 0 ? m + 'min' : '');
+}
+
+// Guardar jornada
+document.getElementById('btnGuardarJornada').addEventListener('click', () => {
+  const fecha  = document.getElementById('jFecha').value;
+  const inicio = document.getElementById('jInicio').value;
+  const fin    = document.getElementById('jFin').value;
+  const notas  = document.getElementById('jNotas').value.trim();
+
+  if (!fecha || !inicio || !fin) {
+    alert('Llena fecha, hora de encendido y hora de apagado.'); return;
+  }
+
+  const minutos = calcularMinutos(inicio, fin);
+  if (minutos <= 0) {
+    alert('La hora de apagado debe ser mayor que la de encendido.'); return;
+  }
+
+  const jornada = {
+    id        : Date.now().toString(),
+    fecha,
+    inicio,
+    fin,
+    minutos,
+    notas,
+    creadoEn  : new Date().toISOString()
+  };
+
+  const jornadas = JSON.parse(localStorage.getItem('gasJornadas') || '[]');
+  jornadas.unshift(jornada);
+  localStorage.setItem('gasJornadas', JSON.stringify(jornadas));
+
+  // Limpiar form
+  document.getElementById('jInicio').value = '';
+  document.getElementById('jFin').value    = '';
+  document.getElementById('jNotas').value  = '';
+  document.getElementById('jDuracionWrap').style.display = 'none';
+
+  renderJornadas();
+  alert('✅ Jornada guardada');
+});
+
+// Render lista de jornadas
+function renderJornadas() {
+  const jornadas   = JSON.parse(localStorage.getItem('gasJornadas') || '[]');
+  const contenedor = document.getElementById('jornadasHistorial');
+  const resumen    = document.getElementById('jornadasResumen');
+
+  if (jornadas.length === 0) {
+    contenedor.innerHTML = '<p class="vacio">Sin jornadas registradas aún.</p>';
+    resumen.style.display = 'none';
+    return;
+  }
+
+  contenedor.innerHTML = jornadas.map(j => `
+    <div class="jornada-reg">
+      <div class="jornada-header">
+        <span class="fecha">📅 ${j.fecha}</span>
+        <span class="jornada-dur">${formatDuracion(j.minutos)}</span>
+      </div>
+      <div class="jornada-body">
+        🕐 ${j.inicio} → ${j.fin}
+        ${j.notas ? '<br>📝 ' + j.notas : ''}
+      </div>
+    </div>
+  `).join('');
+
+  // Resumen
+  const totalMin   = jornadas.reduce((s, j) => s + j.minutos, 0);
+  const totalHoras = totalMin / 60;
+  const promedio   = totalHoras / jornadas.length;
+  // Estimar horas/semana usando últimas 4 semanas si hay datos
+  const horasSemana = promedio * 4; // 4 jornadas/semana por defecto del doc
+
+  document.getElementById('jrTotal').textContent   = jornadas.length + ' jornadas';
+  document.getElementById('jrHoras').textContent   = totalHoras.toFixed(1) + ' h';
+  document.getElementById('jrPromedio').textContent = promedio.toFixed(1) + ' h';
+  document.getElementById('jrSemana').textContent  = horasSemana.toFixed(1) + ' h';
+  resumen.style.display = 'block';
+}
+
+// Borrar jornadas
+document.getElementById('btnLimpiarJornadas').addEventListener('click', () => {
+  if (confirm('¿Borrar todas las jornadas?')) {
+    localStorage.removeItem('gasJornadas');
+    renderJornadas();
+  }
+});
+
+// Exportar CSV jornadas
+document.getElementById('btnCSVJornadas').addEventListener('click', () => {
+  const jornadas = JSON.parse(localStorage.getItem('gasJornadas') || '[]');
+  if (jornadas.length === 0) { alert('No hay jornadas para exportar.'); return; }
+
+  const headers = ['Fecha','Inicio','Fin','Minutos','Horas','Notas'];
+  const rows = jornadas.map(j => [
+    j.fecha, j.inicio, j.fin, j.minutos,
+    (j.minutos/60).toFixed(2), j.notas || ''
+  ].map(v => '"' + String(v).replace(/"/g,'""') + '"').join(','));
+
+  const csv = [headers.join(','), ...rows].join('\r\n');
+  descargarCSV(csv, 'gas-tracker-jornadas.csv');
+});
+
+// ── INICIALIZAR ──────────────────────────────────────
+renderHistorial();
+renderStatsHistorial();
+renderJornadas();

@@ -14,11 +14,12 @@
     <p class="header-brand">by <strong>ACLSYS</strong></p>
 
     <nav class="tabs">
-      <button class="tab active" data-tab="recarga">💧 Recarga</button>
-      <button class="tab" data-tab="medidor">📊 Medidor</button>
+      <button class="tab active" data-tab="medidor">📊 Medidor</button>
+      <button class="tab" data-tab="recarga">💧 Recarga</button>
       <button class="tab" data-tab="simulador">🧮 Simular</button>
-      <button class="tab" data-tab="historial">📋 Historial</button>
+      <button class="tab" data-tab="jornadas">🕐 Jornadas</button>
       <button class="tab" data-tab="estadisticas">📈 Stats</button>
+      <button class="tab" data-tab="historial">📋 Historial</button>
     </nav>
   </header>
 
@@ -66,7 +67,7 @@
     </section>
 
     <!-- ══ MEDIDOR VISUAL ════════════════════════════ -->
-    <section class="tab-panel" id="tab-medidor">
+    <section class="tab-panel active" id="tab-medidor">
 
       <div class="card">
         <h2>Configuración del tanque</h2>
@@ -268,6 +269,62 @@
           <p class="vacio">Sin registros de consumo aún.</p>
         </div>
         <button id="btnLimpiarStats" class="btn-secundario">🗑 Borrar consumos</button>
+      </div>
+
+    </section>
+
+
+    <!-- ══ JORNADAS ════════════════════════════════════ -->
+    <section class="tab-panel" id="tab-jornadas">
+
+      <div class="card">
+        <h2>Registrar Jornada</h2>
+        <p class="card-hint">Registra cada vez que el horno enciende y apaga.</p>
+
+        <label>Fecha</label>
+        <input type="date" id="jFecha"/>
+
+        <div class="field-row">
+          <div>
+            <label>Hora encendido</label>
+            <input type="time" id="jInicio"/>
+          </div>
+          <div>
+            <label>Hora apagado</label>
+            <input type="time" id="jFin"/>
+          </div>
+        </div>
+
+        <label>Notas <span class="opcional">(opcional)</span></label>
+        <input type="text" id="jNotas" placeholder="Ej: producción normal"/>
+
+        <div class="fila" id="jDuracionWrap" style="display:none; margin-top:12px">
+          <span>Duración calculada</span>
+          <strong id="jDuracion">—</strong>
+        </div>
+
+        <button id="btnGuardarJornada" class="btn-primary">💾 Guardar jornada</button>
+      </div>
+
+      <div class="card">
+        <h2>Jornadas registradas</h2>
+        <div class="btn-row">
+          <button id="btnCSVJornadas" class="btn-csv">⬇ Exportar CSV</button>
+        </div>
+        <div id="jornadasHistorial">
+          <p class="vacio">Sin jornadas registradas aún.</p>
+        </div>
+        <button id="btnLimpiarJornadas" class="btn-secundario">🗑 Borrar jornadas</button>
+      </div>
+
+      <div class="card" id="jornadasResumen" style="display:none">
+        <h2>Resumen</h2>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Total jornadas</div><div class="stat-val" id="jrTotal">—</div></div>
+          <div class="stat-card"><div class="stat-label">Horas totales</div><div class="stat-val" id="jrHoras">—</div></div>
+          <div class="stat-card"><div class="stat-label">Promedio/jornada</div><div class="stat-val" id="jrPromedio">—</div></div>
+          <div class="stat-card"><div class="stat-label">Horas/semana est.</div><div class="stat-val" id="jrSemana">—</div></div>
+        </div>
       </div>
 
     </section>
